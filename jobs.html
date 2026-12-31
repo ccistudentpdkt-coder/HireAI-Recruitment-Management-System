@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI - Job Management</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jobs.css">
+</head>
+
+<body>
+
+<div class="jobs-page">
+
+    <header class="jobs-header">
+        <div>
+            <span class="page-label">HIREAI MANAGEMENT</span>
+            <h1>Job Management</h1>
+            <p>Create, manage and monitor job opportunities.</p>
+        </div>
+
+        <button class="add-job-btn" onclick="openJobForm()">
+            <i class="bi bi-plus-circle"></i> Post New Job
+        </button>
+    </header>
+
+    <!-- STATISTICS -->
+
+    <section class="job-stats">
+
+        <div class="job-stat-card">
+            <i class="bi bi-briefcase-fill"></i>
+            <p>Total Jobs</p>
+            <h2 id="totalJobs">0</h2>
+        </div>
+
+        <div class="job-stat-card">
+            <i class="bi bi-check-circle-fill"></i>
+            <p>Active Jobs</p>
+            <h2 id="activeJobs">0</h2>
+        </div>
+
+        <div class="job-stat-card">
+            <i class="bi bi-pause-circle-fill"></i>
+            <p>Closed Jobs</p>
+            <h2 id="closedJobs">0</h2>
+        </div>
+
+        <div class="job-stat-card">
+            <i class="bi bi-people-fill"></i>
+            <p>Total Applications</p>
+            <h2 id="totalJobApplications">0</h2>
+        </div>
+
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+
+    <section class="job-toolbar">
+
+        <div class="job-search">
+            <i class="bi bi-search"></i>
+            <input type="text" id="jobSearch"
+                   placeholder="Search job title, company or location..."
+                   oninput="filterJobs()">
+        </div>
+
+        <select id="jobTypeFilter" onchange="filterJobs()">
+            <option value="">All Job Types</option>
+            <option value="FULL_TIME">Full Time</option>
+            <option value="PART_TIME">Part Time</option>
+            <option value="INTERNSHIP">Internship</option>
+            <option value="CONTRACT">Contract</option>
+            <option value="REMOTE">Remote</option>
+        </select>
+
+        <select id="jobStatusFilter" onchange="filterJobs()">
+            <option value="">All Status</option>
+            <option value="ACTIVE">Active</option>
+            <option value="CLOSED">Closed</option>
+        </select>
+
+        <button class="refresh-job-btn" onclick="loadJobs()">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
+
+    </section>
+
+    <!-- JOB LIST -->
+
+    <section class="job-section">
+
+        <div class="job-section-heading">
+            <div>
+                <h2>Available Opportunities</h2>
+                <p>Manage all published job vacancies.</p>
+            </div>
+
+            <span id="jobCount">0 Jobs</span>
+        </div>
+
+        <div id="jobContainer" class="job-grid">
+            <div class="job-empty">Loading jobs...</div>
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ADD / EDIT JOB MODAL -->
+
+<div class="job-modal-overlay" id="jobModal">
+
+    <div class="job-modal">
+
+        <div class="job-modal-header">
+            <div>
+                <span>JOB INFORMATION</span>
+                <h2 id="jobModalTitle">Post New Job</h2>
+            </div>
+
+            <button onclick="closeJobForm()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="jobForm">
+
+            <input type="hidden" id="jobId">
+
+            <div class="job-form-grid">
+
+                <div class="job-form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="jobTitle"
+                           placeholder="Java Developer" required>
+                </div>
+
+                <div class="job-form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName"
+                           placeholder="Company Name" required>
+                </div>
+
+                <div class="job-form-group">
+                    <label>Location *</label>
+                    <input type="text" id="jobLocation"
+                           placeholder="Chennai" required>
+                </div>
+
+                <div class="job-form-group">
+                    <label>Job Type *</label>
+                    <select id="jobType" required>
+                        <option value="">Select Job Type</option>
+                        <option value="FULL_TIME">Full Time</option>
+                        <option value="PART_TIME">Part Time</option>
+                        <option value="INTERNSHIP">Internship</option>
+                        <option value="CONTRACT">Contract</option>
+                        <option value="REMOTE">Remote</option>
+                    </select>
+                </div>
+
+                <div class="job-form-group">
+                    <label>Experience Required</label>
+                    <input type="text" id="experience"
+                           placeholder="0-2 Years">
+                </div>
+
+                <div class="job-form-group">
+                    <label>Salary</label>
+                    <input type="number" min="0" step="0.01" id="salary"
+                           placeholder="3-5 LPA">
+                </div>
+
+                <div class="job-form-group">
+                    <label>Required Skills</label>
+                    <input type="text" id="skills"
+                           placeholder="Java, Spring Boot, MySQL">
+                </div>
+
+                <div class="job-form-group">
+                    <label>Recruiter ID</label>
+                    <input type="number" id="recruiterId"
+                           placeholder="Recruiter ID">
+                </div>
+
+                <div class="job-form-group full-width">
+                    <label>Job Description *</label>
+                    <textarea id="description" rows="4"
+                              placeholder="Enter job description..."
+                              required></textarea>
+                </div>
+
+                <div class="job-form-group">
+                    <label>Job Status</label>
+                    <select id="jobStatus">
+                        <option value="ACTIVE">Active</option>
+                        <option value="CLOSED">Closed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="jobFormMessage" class="job-form-message"></p>
+
+            <div class="job-modal-actions">
+
+                <button type="button" class="job-cancel-btn"
+                        onclick="closeJobForm()">Cancel</button>
+
+                <button type="submit" class="job-save-btn"
+                        id="jobSaveButton">
+                    <i class="bi bi-check-circle"></i> Save Job
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW JOB MODAL -->
+
+<div class="job-modal-overlay" id="viewJobModal">
+
+    <div class="job-modal view-job-modal">
+
+        <div class="job-modal-header">
+            <div>
+                <span>JOB DETAILS</span>
+                <h2>Opportunity Information</h2>
+            </div>
+
+            <button onclick="closeViewJob()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div id="viewJobDetails"></div>
+
+        <div class="job-modal-actions">
+            <button class="job-cancel-btn"
+                    onclick="closeViewJob()">Close</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/jobs.js"></script>
+
+</body>
+</html>

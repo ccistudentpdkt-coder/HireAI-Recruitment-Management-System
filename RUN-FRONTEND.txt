@@ -1,0 +1,13 @@
+HIREAI FRONTEND - RUN IN VS CODE
+
+1. Extract this ZIP.
+2. Open the extracted HireAI-Frontend folder in VS Code.
+3. Install the extension named "Live Server" (if it is not already installed).
+4. In VS Code Explorer, right-click login.html and choose "Open with Live Server".
+5. The browser address should start with http://127.0.0.1:5500/ (not file:/// or C:/...).
+6. To open the main dashboard, right-click index.html and choose "Open with Live Server".
+
+IMPORTANT:
+The supplied Spring Boot backend does not currently provide POST /api/auth/login.
+The login form will display a clear message until an authentication endpoint is added.
+The visual login page can still be displayed and tested independently.

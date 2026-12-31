@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Screening | HireAI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container-fluid py-4 px-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="text-white fw-bold">
+                <i class="bi bi-robot text-info"></i>
+                AI Resume Screening
+            </h2>
+            <p class="text-secondary">
+                Intelligent candidate analysis and job matching
+            </p>
+        </div>
+
+        <a href="index.html" class="btn btn-outline-light">
+            <i class="bi bi-house"></i> Dashboard
+        </a>
+    </div>
+
+
+    <!-- AI INTRO -->
+    <div class="ai-screening-banner mb-4">
+        <div class="ai-animation">
+            <i class="bi bi-robot"></i>
+        </div>
+
+        <div>
+            <h3>HireAI Intelligent Screening Engine</h3>
+            <p>
+                Analyze resumes, extract candidate skills and calculate
+                job compatibility scores.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Total Screenings</h6>
+                <h2 id="totalScreenings">0</h2>
+                <i class="bi bi-file-earmark-check"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>High Matches</h6>
+                <h2 id="highMatches">0</h2>
+                <i class="bi bi-star-fill"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Average Score</h6>
+                <h2 id="averageScore">0%</h2>
+                <i class="bi bi-graph-up"></i>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Shortlisted</h6>
+                <h2 id="shortlistedCount">0</h2>
+                <i class="bi bi-person-check"></i>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SCREENING FORM -->
+    <div class="module-card mb-4">
+
+        <h4 class="text-white mb-4">
+            <i class="bi bi-cpu text-info"></i>
+            Start AI Screening
+        </h4>
+
+        <form id="screeningForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Resume ID</label>
+                    <input type="number"
+                           id="resumeId"
+                           class="form-control"
+                           placeholder="Enter Resume ID"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Job ID</label>
+                    <input type="number"
+                           id="jobId"
+                           class="form-control"
+                           placeholder="Enter Job ID"
+                           required>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Job Description (Optional)</label>
+                    <textarea id="jobDescription"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter job requirements if required by your backend"></textarea>
+                </div>
+
+                <div class="col-md-12 text-end">
+                    <button type="submit"
+                            class="btn btn-primary px-4"
+                            id="screenButton">
+                        <i class="bi bi-magic"></i>
+                        Analyze Resume
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <div id="screeningMessage" class="mt-3"></div>
+
+    </div>
+
+
+    <!-- RESULT -->
+    <div class="module-card mb-4" id="resultSection" style="display:none;">
+
+        <h4 class="text-white mb-4">
+            <i class="bi bi-bar-chart-line text-info"></i>
+            AI Screening Result
+        </h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 text-center">
+
+                <div class="score-circle" id="scoreCircle">
+
+                    <div>
+                        <h2 id="matchScore">0%</h2>
+                        <span>Match Score</span>
+                    </div>
+
+                </div>
+
+                <h5 class="text-white mt-3" id="recommendation">
+                    Awaiting Analysis
+                </h5>
+
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="result-info">
+                    <p><strong>Candidate:</strong> <span id="resultCandidate">-</span></p>
+                    <p><strong>Job:</strong> <span id="resultJob">-</span></p>
+                    <p><strong>Matched Skills:</strong> <span id="matchedSkills">-</span></p>
+                    <p><strong>Missing Skills:</strong> <span id="missingSkills">-</span></p>
+                    <p><strong>Experience:</strong> <span id="resultExperience">-</span></p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY -->
+    <div class="module-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+            <h4 class="text-white">
+                <i class="bi bi-clock-history text-info"></i>
+                Screening History
+            </h4>
+
+            <button class="btn btn-outline-info" onclick="loadScreeningHistory()">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Candidate</th>
+                        <th>Job</th>
+                        <th>Match Score</th>
+                        <th>Recommendation</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="screeningTable">
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            Loading screening history...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/ai-screening.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI - Notification Management</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="bi bi-robot"></i>
+            HireAI
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="candidates.html">
+                <i class="bi bi-people"></i>
+                Candidates
+            </a>
+
+            <a href="recruiters.html">
+                <i class="bi bi-person-badge"></i>
+                Recruiters
+            </a>
+
+            <a href="jobs.html">
+                <i class="bi bi-briefcase"></i>
+                Jobs
+            </a>
+
+            <a href="resumes.html">
+                <i class="bi bi-file-earmark-person"></i>
+                Resumes
+            </a>
+
+            <a href="ai-screening.html">
+                <i class="bi bi-cpu"></i>
+                AI Screening
+            </a>
+
+            <a href="applications.html">
+                <i class="bi bi-clipboard-check"></i>
+                Applications
+            </a>
+
+            <a href="interviews.html">
+                <i class="bi bi-calendar-check"></i>
+                Interviews
+            </a>
+
+            <a href="notifications.html" class="active">
+                <i class="bi bi-bell"></i>
+                Notifications
+            </a>
+
+            <a href="settings.html">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="login.html" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>Notification Management</h2>
+                <p>Manage system alerts and user notifications</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <h4>Admin</h4>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    SMART NOTIFICATION CENTER
+                </span>
+
+                <h1>
+                    Stay Connected With
+                    <span>HireAI</span>
+                </h1>
+
+                <p>
+                    Send important updates, manage application alerts,
+                    track interview reminders and keep everyone informed.
+                </p>
+
+                <button class="primary-btn" id="openAddModal">
+
+                    <i class="bi bi-send"></i>
+                    Send Notification
+
+                </button>
+
+            </div>
+
+
+            <div class="hero-animation">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="hero-icon">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+
+                <div class="floating-icon icon-one">
+                    <i class="bi bi-envelope"></i>
+                </div>
+
+                <div class="floating-icon icon-two">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+
+                <div class="floating-icon icon-three">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-bell"></i>
+                </div>
+
+                <div>
+                    <p>Total Notifications</p>
+                    <h2 id="totalNotifications">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-envelope-open"></i>
+                </div>
+
+                <div>
+                    <p>Read</p>
+                    <h2 id="readNotifications">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="bi bi-envelope"></i>
+                </div>
+
+                <div>
+                    <p>Unread</p>
+                    <h2 id="unreadNotifications">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <p>System Alerts</p>
+                    <h2 id="systemNotifications">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATION SECTION -->
+
+        <section class="notification-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>All Notifications</h2>
+                    <p>Manage and track notifications</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="filter-container">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search notifications...">
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="">All Notifications</option>
+
+                    <option value="UNREAD">Unread</option>
+
+                    <option value="READ">Read</option>
+
+                </select>
+
+
+                <select id="typeFilter">
+
+                    <option value="">All Types</option>
+
+                    <option value="GENERAL">General</option>
+
+                    <option value="APPLICATION">Application</option>
+
+                    <option value="INTERVIEW">Interview</option>
+
+                    <option value="SYSTEM">System</option>
+
+                </select>
+
+
+                <button class="filter-btn" id="clearFilter">
+
+                    <i class="bi bi-x-circle"></i>
+                    Clear
+
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICATION CARDS -->
+
+            <div class="notifications-grid" id="notificationsGrid">
+
+                <div class="loading">
+                    <i class="bi bi-arrow-repeat"></i>
+                    Loading notifications...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 HireAI Recruitment Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT NOTIFICATION MODAL -->
+
+<div class="modal-overlay" id="notificationModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Send Notification</h2>
+                <p>Enter notification details</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+        </div>
+
+
+        <form id="notificationForm">
+
+            <input type="hidden" id="notificationId">
+
+
+            <div class="form-group">
+
+                <label>Recipient ID</label>
+
+                <input type="number"
+                       id="recipientId"
+                       min="1"
+                       placeholder="Enter user ID"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Notification Title</label>
+
+                <input type="text"
+                       id="notificationTitle"
+                       maxlength="150"
+                       placeholder="Enter notification title"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Notification Message</label>
+
+                <textarea id="notificationMessage"
+                          rows="4"
+                          maxlength="2000"
+                          placeholder="Enter notification message"
+                          required></textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Notification Type</label>
+
+                    <select id="notificationType" required>
+
+                        <option value="GENERAL">General</option>
+
+                        <option value="APPLICATION">Application</option>
+
+                        <option value="INTERVIEW">Interview</option>
+
+                        <option value="SYSTEM">System</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Recipient Role</label>
+
+                    <select id="recipientRole" required>
+
+                        <option value="CANDIDATE">Candidate</option>
+
+                        <option value="RECRUITER">Recruiter</option>
+
+                        <option value="ADMIN">Admin</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelModal">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submitButton">
+
+                    Send Notification
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW NOTIFICATION MODAL -->
+
+<div class="modal-overlay" id="viewModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Notification Details</h2>
+                <p>Complete notification information</p>
+            </div>
+
+            <button class="close-btn" id="closeViewModal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+        </div>
+
+        <div id="notificationDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="js/notifications.js"></script>
+
+</body>
+</html>

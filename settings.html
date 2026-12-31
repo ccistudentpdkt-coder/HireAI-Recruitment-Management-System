@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI - Settings Management</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="bi bi-robot"></i>
+            HireAI
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="candidates.html">
+                <i class="bi bi-people"></i>
+                Candidates
+            </a>
+
+            <a href="recruiters.html">
+                <i class="bi bi-person-badge"></i>
+                Recruiters
+            </a>
+
+            <a href="jobs.html">
+                <i class="bi bi-briefcase"></i>
+                Jobs
+            </a>
+
+            <a href="resumes.html">
+                <i class="bi bi-file-earmark-person"></i>
+                Resumes
+            </a>
+
+            <a href="ai-screening.html">
+                <i class="bi bi-cpu"></i>
+                AI Screening
+            </a>
+
+            <a href="applications.html">
+                <i class="bi bi-clipboard-check"></i>
+                Applications
+            </a>
+
+            <a href="interviews.html">
+                <i class="bi bi-calendar-check"></i>
+                Interviews
+            </a>
+
+            <a href="notifications.html">
+                <i class="bi bi-bell"></i>
+                Notifications
+            </a>
+
+            <a href="settings.html" class="active">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="login.html" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>Settings Management</h2>
+                <p>Manage your account and application preferences</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <h4 id="topProfileName">Admin</h4>
+                    <small id="topProfileRole">Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="settings-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    HIREAI CONTROL CENTER
+                </span>
+
+                <h1>
+                    Customize Your
+                    <span>Experience</span>
+                </h1>
+
+                <p>
+                    Manage your profile, security, notifications
+                    and preferences from one place.
+                </p>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="settings-3d-icon">
+                    <i class="bi bi-gear-wide-connected"></i>
+                </div>
+
+                <div class="floating-setting setting-one">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <div class="floating-setting setting-two">
+                    <i class="bi bi-bell"></i>
+                </div>
+
+                <div class="floating-setting setting-three">
+                    <i class="bi bi-person"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS LAYOUT -->
+
+        <section class="settings-layout">
+
+
+            <!-- SETTINGS NAVIGATION -->
+
+            <div class="settings-navigation">
+
+                <h3>Settings Menu</h3>
+
+                <button class="settings-tab active"
+                        data-tab="profile">
+
+                    <i class="bi bi-person-circle"></i>
+                    Profile Settings
+
+                </button>
+
+
+                <button class="settings-tab"
+                        data-tab="account">
+
+                    <i class="bi bi-person-gear"></i>
+                    Account Settings
+
+                </button>
+
+
+                <button class="settings-tab"
+                        data-tab="security">
+
+                    <i class="bi bi-shield-lock"></i>
+                    Security
+
+                </button>
+
+
+                <button class="settings-tab"
+                        data-tab="notifications">
+
+                    <i class="bi bi-bell"></i>
+                    Notifications
+
+                </button>
+
+
+                <button class="settings-tab"
+                        data-tab="appearance">
+
+                    <i class="bi bi-palette"></i>
+                    Appearance
+
+                </button>
+
+            </div>
+
+
+            <!-- SETTINGS CONTENT -->
+
+            <div class="settings-content">
+
+
+                <!-- PROFILE SETTINGS -->
+
+                <section class="settings-panel active"
+                         id="profile">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Profile Settings</h2>
+                            <p>Update your personal information</p>
+                        </div>
+
+                        <i class="bi bi-person-circle panel-icon"></i>
+
+                    </div>
+
+
+                    <div class="avatar-section">
+
+                        <div class="avatar-large">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3 id="profileDisplayName">Admin</h3>
+                            <p>HireAI Administrator</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label>Full Name</label>
+
+                                <input type="text"
+                                       id="fullName"
+                                       placeholder="Enter full name"
+                                       required
+                                       maxlength="100">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Email Address</label>
+
+                                <input type="email"
+                                       id="email"
+                                       placeholder="Enter email"
+                                       required
+                                       maxlength="150">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Phone Number</label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       placeholder="Enter phone number"
+                                       maxlength="20">
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Role</label>
+
+                                <input type="text"
+                                       id="role"
+                                       readonly>
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label>About</label>
+
+                                <textarea id="about"
+                                          rows="4"
+                                          maxlength="500"
+                                          placeholder="Write something about yourself"></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit" class="save-btn">
+
+                            <i class="bi bi-check-circle"></i>
+                            Save Profile
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ACCOUNT SETTINGS -->
+
+                <section class="settings-panel"
+                         id="account">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Account Settings</h2>
+                            <p>Manage your account preferences</p>
+                        </div>
+
+                        <i class="bi bi-person-gear panel-icon"></i>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Account Status</h3>
+                            <p>Current account availability</p>
+                        </div>
+
+                        <span class="status-active">
+                            ACTIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Email Notifications</h3>
+                            <p>Receive important account updates</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="emailUpdates"
+                                   checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Auto Save</h3>
+                            <p>Automatically save preferences locally</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="autoSave"
+                                   checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <button class="save-btn" id="saveAccount">
+
+                        <i class="bi bi-check-circle"></i>
+                        Save Account Settings
+
+                    </button>
+
+                </section>
+
+
+                <!-- SECURITY SETTINGS -->
+
+                <section class="settings-panel"
+                         id="security">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Security Settings</h2>
+                            <p>Protect your HireAI account</p>
+                        </div>
+
+                        <i class="bi bi-shield-lock panel-icon"></i>
+
+                    </div>
+
+
+                    <form id="passwordForm">
+
+                        <div class="form-group">
+
+                            <label>Current Password</label>
+
+                            <input type="password"
+                                   id="currentPassword"
+                                   required
+                                   autocomplete="current-password">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>New Password</label>
+
+                            <input type="password"
+                                   id="newPassword"
+                                   minlength="8"
+                                   required
+                                   autocomplete="new-password">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Confirm New Password</label>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   minlength="8"
+                                   required
+                                   autocomplete="new-password">
+
+                        </div>
+
+
+                        <div class="password-info">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            Password must contain at least 8 characters.
+
+                        </div>
+
+
+                        <button type="submit" class="save-btn">
+
+                            <i class="bi bi-shield-check"></i>
+                            Change Password
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="security-divider"></div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Additional account protection</p>
+                        </div>
+
+                        <span class="coming-soon">
+                            Backend Required
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NOTIFICATION SETTINGS -->
+
+                <section class="settings-panel"
+                         id="notifications">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Notification Preferences</h2>
+                            <p>Choose which alerts you want to receive</p>
+                        </div>
+
+                        <i class="bi bi-bell panel-icon"></i>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Application Updates</h3>
+                            <p>Receive application status updates</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="applicationAlerts"
+                                   checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Interview Reminders</h3>
+                            <p>Receive upcoming interview alerts</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="interviewAlerts"
+                                   checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>System Notifications</h3>
+                            <p>Receive important system alerts</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="systemAlerts"
+                                   checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Marketing Updates</h3>
+                            <p>Receive product and feature updates</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox"
+                                   id="marketingAlerts">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <button class="save-btn"
+                            id="saveNotifications">
+
+                        <i class="bi bi-check-circle"></i>
+                        Save Preferences
+
+                    </button>
+
+                </section>
+
+
+                <!-- APPEARANCE SETTINGS -->
+
+                <section class="settings-panel"
+                         id="appearance">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Appearance Settings</h2>
+                            <p>Customize your dashboard appearance</p>
+                        </div>
+
+                        <i class="bi bi-palette panel-icon"></i>
+
+                    </div>
+
+
+                    <h3 class="appearance-title">
+                        Choose Theme
+                    </h3>
+
+
+                    <div class="theme-grid">
+
+                        <button class="theme-card active"
+                                data-theme="dark">
+
+                            <div class="theme-preview dark-preview">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                            <p>Dark Theme</p>
+
+                        </button>
+
+
+                        <button class="theme-card"
+                                data-theme="light">
+
+                            <div class="theme-preview light-preview">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                            <p>Light Theme</p>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Compact Layout</h3>
+                            <p>Use a compact dashboard layout</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox" id="compactLayout">
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <button class="save-btn" id="saveAppearance">
+
+                        <i class="bi bi-check-circle"></i>
+                        Save Appearance
+
+                    </button>
+
+                </section>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- DANGER ZONE -->
+
+        <section class="danger-zone">
+
+            <div>
+
+                <h2>
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Account Actions
+                </h2>
+
+                <p>Manage your session and account access.</p>
+
+            </div>
+
+            <button id="logoutAction">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </button>
+
+        </section>
+
+
+        <footer>
+            © 2026 HireAI Recruitment Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>

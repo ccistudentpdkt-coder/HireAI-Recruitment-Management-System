@@ -1,0 +1,17 @@
+HIREAI LOGIN FIX - INSTALLATION
+
+1. Stop the current Live Server page.
+2. Extract this ZIP.
+3. Open the extracted HireAI-Frontend folder in VS Code.
+4. Confirm that login.html and js/login.js are in the same project folder structure.
+5. Keep the Spring Boot backend running on http://localhost:8080.
+6. In VS Code, right-click login.html and choose Open with Live Server.
+7. Hard refresh the browser with Ctrl+Shift+R.
+
+Important:
+- The old login.js contained a deliberate throw statement saying the API was not implemented.
+  This version removes that statement and calls POST /api/auth/login.
+- The supplied backend LoginResponse contains id, name, email, role and message. It does NOT
+  return a JWT token, so this frontend does not incorrectly require a token.
+- Register an account first and use the same email/password/role to log in.
+- This is a local demo login flow; it is not production-grade authentication.

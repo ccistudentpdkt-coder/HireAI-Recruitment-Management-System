@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="animated-background">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+        <div class="grid-background"></div>
+    </div>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">H</div>
+            <h2>Hire<span>AI</span></h2>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a href="index.html" class="menu-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="candidates.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Candidates</span>
+            </a>
+
+            <a href="recruiters.html" class="menu-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Recruiters</span>
+            </a>
+
+            <a href="jobs.html" class="menu-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Jobs</span>
+            </a>
+
+            <a href="resumes.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resumes</span>
+            </a>
+
+            <a href="ai-screening.html" class="menu-item">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Screening</span>
+                <span class="ai-badge">AI</span>
+            </a>
+
+            <a href="applications.html" class="menu-item">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Applications</span>
+            </a>
+
+            <a href="interviews.html" class="menu-item">
+                <i class="fa-solid fa-video"></i>
+                <span>Interviews</span>
+            </a>
+
+            <a href="notifications.html" class="menu-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-heading">PREFERENCES</div>
+
+        <nav class="menu">
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" class="menu-item logout" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="online-dot"></div>
+            <span>AI System Online</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <header class="topbar">
+
+            <div class="top-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="welcome-small">Welcome back 👋</p>
+                    <h2>Dashboard Overview</h2>
+                </div>
+
+            </div>
+
+            <div class="top-right">
+
+                <div class="system-status">
+                    <span></span>
+                    Live System
+                </div>
+
+                <button class="notification-button"
+                        onclick="window.location.href='notifications.html'">
+
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-info">
+                        <h4 id="userName">Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    AI POWERED RECRUITMENT
+                </div>
+
+                <h1>
+                    Find the right talent.<br>
+                    <span>Build the future.</span>
+                </h1>
+
+                <p>
+                    Manage candidates, automate recruitment and discover
+                    top talent using intelligent AI technology.
+                </p>
+
+                <button class="primary-button"
+                        onclick="location.href='jobs.html'">
+
+                    Explore Jobs
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+
+                <div class="ai-core">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <div class="core-glow"></div>
+
+                </div>
+
+                <div class="floating-icon icon-one">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div class="floating-icon icon-two">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+                <div class="floating-icon icon-three">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="section-heading">
+
+            <div>
+                <h2>Recruitment Analytics</h2>
+                <p>Real-time overview of your recruitment performance.</p>
+            </div>
+
+            <div class="live-indicator">
+                <span></span> LIVE DATA
+            </div>
+
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <span class="stat-label">Candidates</span>
+                </div>
+
+                <h2 class="counter" id="totalCandidates">0</h2>
+
+                <p>Total registered candidates</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Candidate database
+                </div>
+
+            </div>
+
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+
+                    <span class="stat-label">Recruiters</span>
+                </div>
+
+                <h2 class="counter" id="totalRecruiters">0</h2>
+
+                <p>Registered recruiters</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-building"></i>
+                    Recruitment partners
+                </div>
+
+            </div>
+
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <span class="stat-label">Active Jobs</span>
+                </div>
+
+                <h2 class="counter" id="activeJobs">0</h2>
+
+                <p>Currently available jobs</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-bolt"></i>
+                    Job opportunities
+                </div>
+
+            </div>
+
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <span class="stat-label">Applications</span>
+                </div>
+
+                <h2 class="counter" id="totalApplications">0</h2>
+
+                <p>Total job applications</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Application tracking
+                </div>
+
+            </div>
+
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon pink">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+
+                    <span class="stat-label">Interviews</span>
+                </div>
+
+                <h2 class="counter" id="totalInterviews">0</h2>
+
+                <p>Scheduled interviews</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Interview management
+                </div>
+
+            </div>
+
+
+            <div class="stat-card tilt-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon cyan">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <span class="stat-label">Notifications</span>
+                </div>
+
+                <h2 class="counter" id="totalNotifications">0</h2>
+
+                <p>Total notifications</p>
+
+                <div class="stat-bottom">
+                    <i class="fa-solid fa-envelope"></i>
+                    System updates
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Section -->
+
+        <section class="bottom-grid">
+
+            <div class="activity-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Activities</h3>
+                        <p>Latest recruitment updates</p>
+                    </div>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-item">
+                        <div class="activity-icon purple">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <div>
+                            <h4>Candidate Registration</h4>
+                            <p>New candidates can be managed here.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon blue">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <div>
+                            <h4>Job Management</h4>
+                            <p>Review available job opportunities.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon green">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div>
+                            <h4>AI Screening</h4>
+                            <p>Review AI-generated resume matches.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Manage your recruitment faster</p>
+                    </div>
+
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <button class="quick-action"
+                        onclick="location.href='jobs.html'">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Job
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <button class="quick-action"
+                        onclick="location.href='candidates.html'">
+
+                    <i class="fa-solid fa-users"></i>
+                    View Candidates
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <button class="quick-action"
+                        onclick="location.href='ai-screening.html'">
+
+                    <i class="fa-solid fa-brain"></i>
+                    Start AI Screening
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 HireAI Recruitment System. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

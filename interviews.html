@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI - Interview Management</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/interviews.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="bi bi-robot"></i>
+            HireAI
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="candidates.html">
+                <i class="bi bi-people"></i>
+                Candidates
+            </a>
+
+            <a href="recruiters.html">
+                <i class="bi bi-person-badge"></i>
+                Recruiters
+            </a>
+
+            <a href="jobs.html">
+                <i class="bi bi-briefcase"></i>
+                Jobs
+            </a>
+
+            <a href="resumes.html">
+                <i class="bi bi-file-earmark-person"></i>
+                Resumes
+            </a>
+
+            <a href="ai-screening.html">
+                <i class="bi bi-cpu"></i>
+                AI Screening
+            </a>
+
+            <a href="applications.html">
+                <i class="bi bi-clipboard-check"></i>
+                Applications
+            </a>
+
+            <a href="interviews.html" class="active">
+                <i class="bi bi-calendar-check"></i>
+                Interviews
+            </a>
+
+            <a href="notifications.html">
+                <i class="bi bi-bell"></i>
+                Notifications
+            </a>
+
+            <a href="settings.html">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="login.html" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>Interview Management</h2>
+                <p>Schedule and manage candidate interviews</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <h4>Admin</h4>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    SMART INTERVIEW MANAGEMENT
+                </span>
+
+                <h1>
+                    Manage Your
+                    <span>Interviews</span>
+                </h1>
+
+                <p>
+                    Schedule interviews, connect with candidates,
+                    manage interview feedback and track recruitment results.
+                </p>
+
+                <button class="primary-btn" id="openScheduleModal">
+
+                    <i class="bi bi-calendar-plus"></i>
+
+                    Schedule Interview
+
+                </button>
+
+            </div>
+
+
+            <div class="hero-animation">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="hero-icon">
+                    <i class="bi bi-calendar2-check"></i>
+                </div>
+
+                <div class="floating-icon icon-one">
+                    <i class="bi bi-camera-video"></i>
+                </div>
+
+                <div class="floating-icon icon-two">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <div class="floating-icon icon-three">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-calendar2-week"></i>
+                </div>
+
+                <div>
+                    <p>Total Interviews</p>
+                    <h2 id="totalInterviews">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-clock"></i>
+                </div>
+
+                <div>
+                    <p>Scheduled</p>
+                    <h2 id="scheduledInterviews">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedInterviews">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+                <div>
+                    <p>Cancelled</p>
+                    <h2 id="cancelledInterviews">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERVIEW SECTION -->
+
+        <section class="interview-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>All Interviews</h2>
+                    <p>Manage your interview schedules</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH FILTER -->
+
+            <div class="filter-container">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search candidate or interviewer...">
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="">All Status</option>
+
+                    <option value="SCHEDULED">Scheduled</option>
+
+                    <option value="CONFIRMED">Confirmed</option>
+
+                    <option value="COMPLETED">Completed</option>
+
+                    <option value="CANCELLED">Cancelled</option>
+
+                    <option value="SELECTED">Selected</option>
+
+                    <option value="REJECTED">Rejected</option>
+
+                    <option value="ON_HOLD">On Hold</option>
+
+                </select>
+
+
+                <button class="filter-btn" id="clearFilter">
+
+                    <i class="bi bi-x-circle"></i>
+
+                    Clear
+
+                </button>
+
+            </div>
+
+
+            <!-- INTERVIEW CARDS -->
+
+            <div class="interviews-grid" id="interviewsGrid">
+
+                <div class="loading">
+
+                    <i class="bi bi-arrow-repeat"></i>
+
+                    Loading interviews...
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 HireAI Recruitment Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SCHEDULE INTERVIEW MODAL -->
+
+<div class="modal-overlay" id="interviewModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="modalTitle">Schedule Interview</h2>
+
+                <p>Enter interview information</p>
+
+            </div>
+
+            <button class="close-btn" id="closeModal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+        </div>
+
+
+        <form id="interviewForm">
+
+            <input type="hidden" id="interviewId">
+
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Application ID *</label>
+                    <input type="number" id="applicationId" min="1" placeholder="Existing application ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Recruiter ID *</label>
+                    <input type="number" id="recruiterId" min="1" placeholder="Existing recruiter ID" required>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Interviewer Name</label>
+
+                <input type="text"
+                       id="interviewerName"
+                       placeholder="Enter interviewer name"
+                       required>
+
+            </div>
+<div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Interview Date</label>
+
+                    <input type="date"
+                           id="interviewDate"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Interview Time</label>
+
+                    <input type="time"
+                           id="interviewTime"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Interview Mode</label>
+
+                    <select id="interviewMode" required>
+
+                        <option value="ONLINE">Online</option>
+
+                        <option value="OFFLINE">Offline</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Interview Status</label>
+
+                    <select id="interviewStatus" required>
+
+                        <option value="SCHEDULED">Scheduled</option>
+
+                        <option value="CONFIRMED">Confirmed</option>
+
+                        <option value="COMPLETED">Completed</option>
+
+                        <option value="CANCELLED">Cancelled</option>
+
+                        <option value="SELECTED">Selected</option>
+
+                        <option value="REJECTED">Rejected</option>
+
+                        <option value="ON_HOLD">On Hold</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Meeting Link / Venue</label>
+
+                <input type="text"
+                       id="meetingLink"
+                       placeholder="Enter meeting link or office address">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Interview Feedback</label>
+
+                <input type="text" id="interviewLocation" placeholder="Interview location / venue">
+
+                <textarea id="feedback"
+                          rows="3"
+                          placeholder="Enter interview feedback"></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelModal">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submitButton">
+
+                    Schedule Interview
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW INTERVIEW MODAL -->
+
+<div class="modal-overlay" id="viewModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>Interview Details</h2>
+
+                <p>Complete interview information</p>
+
+            </div>
+
+            <button class="close-btn" id="closeViewModal">
+
+                <i class="bi bi-x-lg"></i>
+
+            </button>
+
+        </div>
+
+        <div id="interviewDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="js/interviews.js"></script>
+
+</body>
+</html>

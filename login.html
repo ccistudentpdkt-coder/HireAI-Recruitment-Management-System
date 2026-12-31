@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI | Login</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<div class="background">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+</div>
+
+<div class="auth-container">
+
+    <div class="auth-card" id="authCard">
+
+        <div class="logo">
+            <span>H</span>
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+            Login to your HireAI account
+        </p>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <button type="button" id="togglePassword">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Select Role</label>
+
+                <select id="role" required>
+                    <option value="">Choose Role</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="RECRUITER">Recruiter</option>
+                    <option value="CANDIDATE">Candidate</option>
+                </select>
+            </div>
+
+            <div class="remember">
+                <label>
+                    <input type="checkbox" id="rememberMe">
+                    Remember Me
+                </label>
+
+                <a href="#" id="forgotPassword">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="auth-button" id="loginButton">
+                Login Now →
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <div class="bottom-text">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>

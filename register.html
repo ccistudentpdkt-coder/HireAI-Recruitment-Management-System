@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HireAI | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/register.css">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background-effects">
+
+        <div class="gradient-circle circle-one"></div>
+        <div class="gradient-circle circle-two"></div>
+        <div class="gradient-circle circle-three"></div>
+
+        <div class="particles" id="particles"></div>
+
+    </div>
+
+
+    <div class="main-container">
+
+
+        <!-- LEFT SIDE : 3D ANIMATION -->
+
+        <section class="visual-section">
+
+            <div class="brand-logo">
+
+                <div class="brand-icon">
+                    <i class="bi bi-robot"></i>
+                </div>
+
+                <span>Hire<span class="brand-highlight">AI</span></span>
+
+            </div>
+
+
+            <div class="visual-content">
+
+                <div class="welcome-label">
+                    <span class="live-dot"></span>
+                    NEXT GENERATION RECRUITMENT
+                </div>
+
+                <h1>
+                    Build Your
+                    <span>Future</span>
+                    With AI.
+                </h1>
+
+                <p>
+                    Join the intelligent recruitment revolution.
+                    Connect talent, discover opportunities and
+                    build your professional future.
+                </p>
+
+
+                <!-- 3D CARTOON ROBOT -->
+
+                <div class="robot-scene" id="robotScene">
+
+                    <div class="robot-shadow"></div>
+
+                    <div class="robot">
+
+                        <!-- Antenna -->
+
+                        <div class="antenna">
+
+                            <div class="antenna-ball"></div>
+
+                            <div class="antenna-stick"></div>
+
+                        </div>
+
+
+                        <!-- Head -->
+
+                        <div class="robot-head">
+
+                            <div class="robot-ear left-ear"></div>
+
+                            <div class="robot-ear right-ear"></div>
+
+
+                            <div class="robot-face">
+
+                                <div class="robot-eyebrows">
+
+                                    <div></div>
+                                    <div></div>
+
+                                </div>
+
+                                <div class="robot-eyes">
+
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                    </div>
+
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="robot-mouth"></div>
+
+                                <div class="robot-cheek left-cheek"></div>
+                                <div class="robot-cheek right-cheek"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Neck -->
+
+                        <div class="robot-neck"></div>
+
+
+                        <!-- Body -->
+
+                        <div class="robot-body">
+
+                            <div class="body-light"></div>
+
+                            <div class="body-logo">
+                                <i class="bi bi-stars"></i>
+                            </div>
+
+                            <div class="body-screen">
+
+                                <span>AI</span>
+
+                                <div class="screen-line"></div>
+
+                            </div>
+
+                            <div class="robot-arm left-arm"></div>
+
+                            <div class="robot-arm right-arm"></div>
+
+                        </div>
+
+
+                        <!-- Hands -->
+
+                        <div class="robot-hand left-hand"></div>
+                        <div class="robot-hand right-hand"></div>
+
+
+                    </div>
+
+
+                    <!-- Floating Cards -->
+
+                    <div class="floating-card floating-card-one">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <div>
+                            <strong>Secure</strong>
+                            <small>Registration</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-card-two">
+
+                        <i class="bi bi-stars"></i>
+
+                        <div>
+                            <strong>Smart AI</strong>
+                            <small>Powered Platform</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-card-three">
+
+                        <i class="bi bi-rocket-takeoff"></i>
+
+                        <div>
+                            <strong>Let's Go!</strong>
+                            <small>Your Future Starts</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="visual-footer">
+
+                    <div class="footer-line"></div>
+
+                    <p>
+                        Intelligent Hiring.
+                        Limitless Possibilities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RIGHT SIDE : REGISTRATION FORM -->
+
+        <section class="form-section">
+
+
+            <div class="registration-card">
+
+
+                <div class="form-top">
+
+                    <div class="mobile-logo">
+
+                        <i class="bi bi-robot"></i>
+
+                        HireAI
+
+                    </div>
+
+                    <span class="step-label">
+                        JOIN THE COMMUNITY
+                    </span>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>
+                        Enter your details to get started.
+                    </p>
+
+                </div>
+
+
+
+                <!-- Role Selection -->
+
+                <div class="role-selector">
+
+                    <button type="button"
+                            class="role-option active"
+                            data-role="CANDIDATE">
+
+                        <i class="bi bi-person-workspace"></i>
+
+                        <span>Candidate</span>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="role-option"
+                            data-role="RECRUITER">
+
+                        <i class="bi bi-building"></i>
+
+                        <span>Recruiter</span>
+
+                    </button>
+
+                </div>
+
+
+
+                <form id="registerForm">
+
+
+                    <!-- Common Fields -->
+
+                    <div class="form-grid">
+
+
+                        <div class="input-group full-width">
+
+                            <label>Full Name</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-person"></i>
+
+                                <input type="text"
+                                       id="fullName"
+                                       placeholder="Enter your full name"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input type="email"
+                                       id="email"
+                                       placeholder="name@example.com"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="input-group">
+
+                            <label>Phone Number</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-telephone"></i>
+
+                                <input type="tel"
+                                       id="phone"
+                                       placeholder="Phone number"
+                                       maxlength="10"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Candidate Fields -->
+
+                        <div id="candidateFields"
+                             class="dynamic-fields full-width">
+
+                            <div class="input-group">
+
+                                <label>Education</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-mortarboard"></i>
+
+                                    <input type="text"
+                                           id="education"
+                                           placeholder="MCA, B.E, B.Sc...">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Experience (Years)</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-briefcase"></i>
+
+                                    <input type="number"
+                                           id="experienceYears"
+                                           min="0"
+                                           max="50"
+                                           value="0"
+                                           placeholder="0">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Skills</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-code-slash"></i>
+
+                                    <input type="text"
+                                           id="skills"
+                                           placeholder="Java, Python, SQL">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Location</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    <input type="text"
+                                           id="candidateLocation"
+                                           placeholder="Your location">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Recruiter Fields -->
+
+                        <div id="recruiterFields"
+                             class="dynamic-fields full-width hidden">
+
+                            <div class="input-group">
+
+                                <label>Company Name</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-buildings"></i>
+
+                                    <input type="text"
+                                           id="companyName"
+                                           placeholder="Company name">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Designation</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-person-badge"></i>
+
+                                    <input type="text"
+                                           id="designation"
+                                           placeholder="HR Manager">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Company Website</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-globe"></i>
+
+                                    <input type="url"
+                                           id="companyWebsite"
+                                           placeholder="https://example.com">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>Company Location</label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    <input type="text"
+                                           id="recruiterLocation"
+                                           placeholder="Company location">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Password -->
+
+                        <div class="input-group">
+
+                            <label>Password</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-lock"></i>
+
+                                <input type="password"
+                                       id="password"
+                                       placeholder="Create password"
+                                       minlength="8"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="password">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Confirm Password -->
+
+                        <div class="input-group">
+
+                            <label>Confirm Password</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                                <input type="password"
+                                       id="confirmPassword"
+                                       placeholder="Confirm password"
+                                       minlength="8"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="confirmPassword">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- Password Strength -->
+
+                    <div class="password-strength">
+
+                        <div class="strength-bars">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <small id="strengthText">
+                            Password strength
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- Terms -->
+
+                    <div class="terms-section">
+
+                        <input type="checkbox"
+                               id="terms"
+                               required>
+
+                        <label for="terms">
+
+                            I agree to the
+                            <a href="#">Terms of Service</a>
+                            and
+                            <a href="#">Privacy Policy</a>.
+
+                        </label>
+
+                    </div>
+
+
+
+                    <!-- Message -->
+
+                    <div id="registerMessage"
+                         class="register-message"
+                         role="status"
+                         aria-live="polite"></div>
+
+
+
+                    <!-- Submit -->
+
+                    <button type="submit"
+                            class="register-button"
+                            id="registerButton">
+
+                        <span>Create Account</span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+
+                </form>
+
+
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="login.html">Sign In</a>
+
+                </div>
+
+
+                <div class="secure-footer">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                    Your information is protected and secure.
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>
